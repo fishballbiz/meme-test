@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3QJWHKDSGR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-3QJWHKDSGR');
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7年級迷因段考第一次 📝</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-dark: #46178f;
+    --bg-darker: #2d0a5a;
+    --red: #e21b3c;
+    --blue: #1368ce;
+    --yellow: #d89e00;
+    --green: #26890c;
+    --orange: #ff6b35;
+    --teal: #00cec9;
+    --pink: #fd79a8;
+    --white: #ffffff;
+    --light-gray: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, var(--bg-dark), var(--bg-darker));
+    min-height: 100vh;
+    color: var(--white);
+    overflow-x: hidden;
+    position: relative;
+}
+
+#app {
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 2rem;
+    position: relative;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Title Screen */
+.title-text {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-align: center;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, #fff, #ffd700, #fff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 3s ease infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    margin-bottom: 3rem;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, var(--green), #1e7a06);
+    color: white;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.start-btn::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: rotate(45deg);
+    animation: btnShine 3s infinite;
+}
+
+@keyframes btnShine {
+    0% { left: -50%; }
+    100% { left: 150%; }
+}
+
+.start-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Progress Bar */
+.progress-container {
+    width: 100%;
+    max-width: 800px;
+    margin-bottom: 2rem;
+    z-index: 2;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--teal), var(--pink));
+    background-size: 200% 100%;
+    border-radius: 6px;
+    transition: width 0.3s ease;
+    animation: progressGradient 2s ease infinite;
+}
+
+@keyframes progressGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.progress-text {
+    text-align: center;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Question Card */
+.question-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.question-number {
+    font-size: 1rem;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.question-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+}
+
+/* Options Grid */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.option-btn {
+    padding: 1.5rem 1rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(rgba(255,255,255,0.2), transparent);
+    pointer-events: none;
+}
+
+.option-btn:nth-child(1) { background: linear-gradient(135deg, var(--red), #b81530); }
+.option-btn:nth-child(2) { background: linear-gradient(135deg, var(--blue), #0f52a3); }
+.option-btn:nth-child(3) { background: linear-gradient(135deg, var(--yellow), #b38200); }
+.option-btn:nth-child(4) { background: linear-gradient(135deg, var(--green), #1e7a06); }
+.option-btn:nth-child(5) { background: linear-gradient(135deg, var(--orange), #e55a2b); }
+.option-btn:nth-child(6) { background: linear-gradient(135deg, var(--teal), #00b3b3); }
+
+.option-btn:hover {
+    transform: scale(1.03) translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.option-btn.selected {
+    outline: 4px solid white;
+    transform: scale(1.02);
+    animation: selectedPulse 0.3s ease;
+}
+
+@keyframes selectedPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1.02); }
+}
+
+.option-btn.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+/* Boolean Options */
+.bool-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.bool-grid .option-btn:nth-child(1) { background: linear-gradient(135deg, var(--green), #1e7a06); }
+.bool-grid .option-btn:nth-child(2) { background: linear-gradient(135deg, var(--red), #b81530); }
+
+/* Fill Input */
+.fill-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.fill-input {
+    width: 100%;
+    padding: 1.2rem 1.5rem;
+    font-size: 1.3rem;
+    font-family: 'Montserrat', sans-serif;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.fill-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.fill-input:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 20px rgba(0, 206, 201, 0.3);
+}
+
+/* Submit Button */
+.submit-btn {
+    background: linear-gradient(135deg, var(--teal), #00b3b3);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-transform: uppercase;
+}
+
+.submit-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Match Question - NEW SVG Lines */
+.match-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.match-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.match-line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 0.5s ease forwards;
+}
+
+@keyframes drawLine {
+    to { stroke-dashoffset: 0; }
+}
+
+.match-container {
+    display: flex;
+    gap: 4rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.match-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.match-item {
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    min-width: 160px;
+    text-align: center;
+    position: relative;
+}
+
+.match-left .match-item {
+    background: linear-gradient(135deg, var(--blue), #0f52a3);
+}
+
+.match-right .match-item {
+    background: linear-gradient(135deg, var(--orange), #e55a2b);
+}
+
+.match-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.match-item.selected {
+    outline: 3px solid white;
+    transform: scale(1.05);
+    animation: matchPulse 0.5s ease infinite;
+}
+
+@keyframes matchPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 0 20px 5px rgba(255,255,255,0.2); }
+}
+
+.match-item.matched {
+    opacity: 0.6;
+    pointer-events: none;
+    transform: scale(0.98);
+}
+
+/* Feedback Popup */
+.feedback-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.feedback-popup.show {
+    opacity: 1;
+}
+
+.feedback-text {
+    font-size: 2rem;
+    font-weight: 800;
+    padding: 1.5rem 3rem;
+    border-radius: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    white-space: nowrap;
+}
+
+.feedback-text.correct {
+    background: linear-gradient(135deg, var(--green), #1e7a06);
+    box-shadow: 0 10px 40px rgba(38, 137, 12, 0.5);
+}
+
+.feedback-text.wrong {
+    background: linear-gradient(135deg, var(--red), #b81530);
+    box-shadow: 0 10px 40px rgba(226, 27, 60, 0.5);
+}
+
+/* Feedback Animations */
+.correct-feedback {
+    background: rgba(38, 137, 12, 0.3) !important;
+    box-shadow: 0 0 30px rgba(38, 137, 12, 0.5) !important;
+}
+
+.incorrect-feedback {
+    background: rgba(226, 27, 60, 0.3) !important;
+    box-shadow: 0 0 30px rgba(226, 27, 60, 0.5) !important;
+}
+
+/* Results Screen */
+.results-container {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.results-title {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.score-display {
+    font-size: 5rem;
+    font-weight: 800;
+    margin: 1rem 0;
+    text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #ffd700, #fff, #ffd700);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 2s ease infinite;
+}
+
+.score-percentage {
+    font-size: 1.5rem;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.final-phrase {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    padding: 1rem 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    display: inline-block;
+}
+
+.results-list {
+    text-align: left;
+    margin: 2rem 0;
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.result-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.6rem;
+    border-left: 5px solid;
+}
+
+.result-item.correct {
+    border-left-color: var(--green);
+}
+
+.result-item.incorrect {
+    border-left-color: var(--red);
+}
+
+.result-question {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.result-answer {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.result-answer.wrong {
+    color: #ff6b6b;
+}
+
+.result-answer.right {
+    color: #69db7c;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title-text {
+        font-size: 2.5rem;
+    }
+
+    .question-text {
+        font-size: 1.4rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .score-display {
+        font-size: 3.5rem;
+    }
+
+    .feedback-text {
+        font-size: 1.5rem;
+        padding: 1rem 2rem;
+    }
+
+    .final-phrase {
+        font-size: 1.3rem;
+    }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+/* Animations */
+.animate__faster {
+    animation-duration: 0.3s !important;
+}
+
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div id="title-screen" class="screen"></div>
+        <div id="question-screen" class="screen hidden"></div>
+        <div id="results-screen" class="screen hidden"></div>
+    </div>
+    <script>
+        const QUIZ_DATA = {"title": "7\u5e74\u7d1a\u8ff7\u56e0\u6bb5\u8003\u7b2c\u4e00\u6b21 \ud83d\udcdd", "questions": [{"type": "single", "text": "Super Idol\u672c\u4f86\u7684\u4f5c\u7528\u662f\u4ec0\u9ebc\uff1f", "options": ["\u5076\u50cf\u51fa\u9053\u66f2", "\u5ee3\u544a\u6b4c", "AI\u6b4c", "\u7530\u4e00\u540d\u81ea\u5275"], "answer": 1}, {"type": "single", "text": "\u5496\u55b1\u62cc\u98ef\u4e0b\u4e00\u500b\u5b57\u662f\uff1f", "options": ["\u597d", "\u554a", "\u5617", "\u4f86"], "answer": 0}, {"type": "single", "text": "\u8acb\u554f\u5b30\u5152\u662f\uff1f", "options": ["\u72d7", "\u8c93", "\u885b\u751f\u7d19", "\u7070\u71fc"], "answer": 3}, {"type": "single", "text": "\u67ef\u5357\u8df3\u821e\u662f\u54ea\u7a2e\u821e\u6b65\uff1f", "options": ["\u5200\u99ac\u5200\u99ac", "\u4e0a\u8eca\u821e", "\u9752\u6d77\u6416", "\u6c42\u4f5b\u821e"], "answer": 2}, {"type": "single", "text": "\u54ea\u500b\u8863\u670d\u984f\u8272\u662f\u8df3\u821e\u7684\u7537\u5b50\u7a7f\u7684\uff1f", "options": ["\u7d05\u8272", "\u85cd\u8272", "\u9ec3\u8272", "\u7da0\u8272"], "answer": 1}, {"type": "single", "text": "\u54ea\u500b\u662f\u771f\u6b63\u7684\u8c93\u54aa\u8ff7\u56e0\uff1f", "options": ["\u5927\u7b11\u5009\u9f20", "\u5e0c\u7279\u52d2\u8c93", "\u4ee5\u4e0a\u7686\u975e", "\u4ee5\u4e0a\u7686\u662f"], "answer": 3}, {"type": "single", "text": "\u6d77\u7dbf\u5bf6\u5bf6\u88e1\u8ab0\u7684\u540d\u5b57\u524d\u9762\u8981\u52a0\u8a5b\u5492\uff1f", "options": ["\u6d77\u7dbf\u5bf6\u5bf6", "\u7ae0\u9b5a\u54e5", "\u6d3e\u5927\u661f", "\u75de\u8001\u95c6"], "answer": 3}, {"type": "single", "text": "\u8ff7\u56e0\u7684\u4f5c\u7528\u662f\uff1f", "options": ["\u7f75\u4eba", "\u4e16\u754c\u771f\u7406", "\u958b\u73a9\u7b11", "\u4ee5\u4e0a\u7686\u975e"], "answer": 1}, {"type": "single", "text": "\u54ea\u500b\u662f\u771f\u7684\uff1f", "options": ["67", "51", "30", "47"], "answer": 0}, {"type": "single", "text": "\u9732\u6bd4\u5c07\uff5e\u55e8", "options": ["\u563f\uff5e\u5466\u4e00\u5466\u4e00\u5466", "\u963f\u91cc\u560e\u591a", "\u90a3\u4f60\u560e\u6b7b\u310d\u3127", "\u76ae\u5361\u4e18"], "answer": 2}, {"type": "single", "text": "\u7206\u54e5\u662f\uff1f", "options": ["\u7db2\u5e25", "\u7db2\u7f8e", "\u7db2\u5496", "\u7db2\u5b50"], "answer": 1}, {"type": "single", "text": "\u5bf6\u8c9d\uff0c\uff3f\uff3f\uff3f", "options": ["\u9589\u5634", "\u54c8\u54c8\u54c8", "\u597d", "\u6211\u662f\u5982\u6b64\u7684\u611b\u4f60"], "answer": 3}, {"type": "single", "text": "\u300c\u6211\u662f\u5976\u9f8d\u300d\u662f\u5e7e\u5e74\u7684\u6897\uff1f", "options": ["2022", "2023", "2024", "2025"], "answer": 0}, {"type": "single", "text": "\u5225\u8ff7\u6200\u54e5\uff0c\uff3f\uff3f\uff3f", "options": ["\u54e5\u53ea\u662f\u7ae5\u8a71", "\u54e5\u53ea\u662f\u50b3\u8aaa", "\u54e5\u53ea\u662f\u795e\u8a71", "\u54e5\u53ea\u662f\u72d7"], "answer": 1}, {"type": "single", "text": "\u6211\u5011\u4e0d\u8aaa666\uff0c\u6211\u5011\u8aaa\uff1f", "options": ["\u5fd7\u5728\u5fc5\u5f97", "\u767b\u5cf0\u9020\u6975", "\u8b9a\u4e0d\u7d55\u53e3", "\u5929\u82b1\u677f"], "answer": 2}, {"type": "single", "text": "\u52a0\u5206\u984c\uff1a\u7dad\u529b\u91a1\u91ac\uff3f\uff3f\uff3f", "options": ["\u9eb5\uff5e\uff5e\uff5e", "\u9eb5\uff0d\uff0d\uff0d", "\u9eb5\u2193", "\u9eb5\u2191"], "answer": 3}, {"type": "fill", "text": "\u5411\u5de6\uff0c\u5411\u53f3\uff0c\u5411\uff3f\u770b\u3002", "answer": "\u524d"}, {"type": "fill", "text": "\uff3f\uff3f\uff3f\uff3f\uff3f\uff0c\u6211\u611b\u4f60\u7684\u5fc3\u6eff\u6eff\u3002", "answer": "\u4eca\u591c\u661f\u5149\u9583\u9583"}, {"type": "fill", "text": "\u6211\u5011\u4e0d\u8aaa\u5305\u7684\uff0c\u6211\u5011\u8aaa\uff3f\uff3f\uff3f\u3002", "answer": "\u5fd7\u5728\u5fc5\u5f97"}, {"type": "fill", "text": "\u5835\u585e\uff3f\uff3f", "answer": "MAX"}, {"type": "fill", "text": "\uff3f\uff3f\u4e00\u7b11", "answer": "\u6c5f\u6e56"}, {"type": "match", "text": "\u914d\u5c0d\u7db2\u8def\u7528\u8a9e\u548c\u5b83\u7684\u610f\u601d\uff08\u7b2c1\u984c\uff09", "left": ["\u5929\u82b1\u677f", "666", "\u5305\u7684"], "right": ["\u767b\u5cf0\u9020\u6975", "\u5fd7\u5728\u5fc5\u5f97", "\u8b9a\u4e0d\u7d55\u53e3"], "answer": {"0": 0, "1": 2, "2": 1}}, {"type": "match", "text": "\u914d\u5c0d\u53e5\u5b50\u7684\u524d\u5f8c\u534a\u6bb5\uff08\u7b2c2\u984c\uff09", "left": ["\u6211\u547d\u7531\u6211", "\u6211\u61c9\u5728\u6c5f\u6e56", "\u672c\u4f86\u61c9\u8a72"], "right": ["\u5f9e\u5f9e\u5bb9\u5bb9", "\u4e0d\u7531\u5929", "\u60a0\u60a0"], "answer": {"0": 1, "1": 2, "2": 0}}]};
+const state = {
+    currentQuestion: 0,
+    userAnswers: [],
+    score: 0,
+    matchSelections: {},
+    selectedLeft: null,
+    multipleSelected: [],
+    particles: []
+};
+
+const screens = {
+    title: document.getElementById('title-screen'),
+    question: document.getElementById('question-screen'),
+    results: document.getElementById('results-screen')
+};
+
+// Taiwanese meme phrases - 50 each
+const correctPhrases = [
+    '讚啦！神人等級 🔥',
+    '太強了吧！開外掛？ 💪',
+    '媽我在這！ 🙋',
+    '就是這個光！ ✨',
+    '你各位啊，看看人家 👏',
+    '不愧是你！大神 🎯',
+    '這波操作我給87分 💯',
+    '哇靠超派！ 🚀',
+    'hen可以 👍',
+    '太神啦！膜拜 🙏',
+    '母湯喔這麼強 😱',
+    '有夠讚！ 🌟',
+    '你怎麼這麼優秀 🏆',
+    '傻眼貓咪也答對 🐱',
+    '4ni厲害 💎',
+    '這題都會 respect 🫡',
+    '穩的一批！ 💪',
+    '太頂了吧 🔝',
+    '你是不是偷看答案 👀',
+    '神！直接神！ ⚡',
+    '讓我看看是誰這麼強 🔍',
+    '可以可以 這很可以 ✅',
+    '優秀到不行 🎖️',
+    '你是台大的嗎 🎓',
+    '學霸無誤 📚',
+    '這波很穩 🏔️',
+    '強者我朋友 🤝',
+    '說你最強沒人反對 👑',
+    '腦袋瓜子嗡嗡的 🧠',
+    '這就是實力 💥',
+    '我只能說：絕 🔥',
+    '下去領500 💰',
+    '老司機帶帶我 🚗',
+    '這就是天才嗎 🌈',
+    '你484很懂 😏',
+    '專業的就是不一樣 🎯',
+    '收下我的膝蓋 🧎',
+    '拜託教教我 🙇',
+    '筆記筆記 📝',
+    '長知識了 🧐',
+    '果然是高手 🥷',
+    '我要叫你一聲大哥 🫂',
+    '強者運強 🍀',
+    '這波很秀 💃',
+    '沒毛病 老鐵 🔧',
+    '穩如老狗 🐕',
+    '你是開掛的吧 🎮',
+    '直接躺贏 🛋️',
+    'YYDS 永遠的神 👼',
+    '這題都會 太神啦 🙌'
+];
+
+const wrongPhrases = [
+    '黑人問號？？？ 🤔',
+    '母湯喔～ 😅',
+    '歪了歪了！ 💀',
+    '笑死 蛤？ 🤣',
+    '傻眼貓咪 🐱',
+    '不要這樣好不好 😭',
+    '我就爛！ 🥲',
+    '這什麼操作 🫠',
+    '可撥... 😢',
+    '沒事兒沒事兒 🙈',
+    '87分不能再高了 📉',
+    '我看不懂但我大受震撼 😵',
+    '這題很難我知道 💔',
+    '阿姨我不想努力了 😩',
+    '救命啊～ 🆘',
+    '完了芭比Q了 🍖',
+    '寄！ 📮',
+    '歐買尬 🤦',
+    '這不行 這個不行 ❌',
+    '你在公三小 🤨',
+    '蛤？？？ 😐',
+    '我傻了 🤪',
+    '腦袋空空 🫥',
+    '躺平算了 🛌',
+    '好的我放棄 🏳️',
+    '這什麼鬼題目 👻',
+    '出題的出來面對 😤',
+    '我只是手滑 🫠',
+    '不小心的啦 🙊',
+    '這題有問題吧 🧐',
+    '我猜的啦 🎲',
+    '下次一定 ✊',
+    '沒關係 還有下次 🔄',
+    '先這樣 之後再說 🤷',
+    '心態崩了 💔',
+    '懷疑人生中 🌀',
+    '這條路走錯了 🛤️',
+    '我需要喝杯茶 🍵',
+    '深呼吸 沒事的 😮‍💨',
+    '算了不想了 🙃',
+    '人生好難 😫',
+    '媽媽我想回家 🏠',
+    '這誰會啊 🙄',
+    '出題的484壞壞 👿',
+    '我讀書少 別騙我 📖',
+    '這超過我的知識範圍 🌌',
+    '薪水小偷本人 💸',
+    '擺爛模式啟動 🦥',
+    '躺平任嘲 😴',
+    '今天狀態不好 🤒'
+];
+
+const finalPhrases = {
+    perfect: [
+        '滿分！你是不是偷看答案 👀',
+        '神人！收下我的膝蓋 🧎',
+        '太強了吧有掛嗎 🏆',
+        '你是迷因百科全書嗎 📚',
+        '這就是迷因大師 🎓'
+    ],
+    great: [
+        '很可以喔！讚讚 👏',
+        '87分以上！不錯不錯 🌟',
+        '厲害厲害，有兩把刷子 💪',
+        '迷因造詣深厚 🧐',
+        '你很懂喔 hen可以 👍'
+    ],
+    good: [
+        '還行啦～繼續加油 💪',
+        '中規中矩，可以更好 📈',
+        '有進步空間喔 🎯',
+        '再刷一次PTT就會了 📱',
+        '多看點迷因補一補 🍜'
+    ],
+    bad: [
+        '沒關係，我們還有機會 😅',
+        '加油好嗎！ 💪',
+        '阿姨我還想努力一下 📚',
+        '是不是最近都沒上網 📵',
+        '建議多刷Dcard 📲'
+    ],
+    terrible: [
+        '傻眼貓咪... 🐱',
+        '我就爛！認了 🥲',
+        '笑死 沒救了啦 💀',
+        '你是不是住山上 🏔️',
+        '建議重修迷因學 📖'
+    ]
+};
+
+function getRandomPhrase(phrases) {
+    return phrases[Math.floor(Math.random() * phrases.length)];
+}
+
+function init() {
+    createParticleCanvas();
+    renderTitleScreen();
+    startParticleAnimation();
+}
+
+// Particle/Firework Animation System
+function createParticleCanvas() {
+    const canvas = document.createElement('canvas');
+    canvas.id = 'particle-canvas';
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+    document.body.prepend(canvas);
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+}
+
+function resizeCanvas() {
+    const canvas = document.getElementById('particle-canvas');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+function startParticleAnimation() {
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Update and draw particles
+        state.particles = state.particles.filter(p => p.life > 0);
+        state.particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity || 0.1;
+            p.life -= p.decay || 2;
+            p.size *= p.shrink || 0.98;
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fillStyle = `hsla(${p.hue}, 100%, ${p.lightness || 60}%, ${p.life / 100})`;
+            ctx.fill();
+        });
+
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Ambient floating particles
+    setInterval(() => {
+        if (state.particles.length < 50) {
+            state.particles.push({
+                x: Math.random() * window.innerWidth,
+                y: window.innerHeight + 10,
+                vx: (Math.random() - 0.5) * 2,
+                vy: -Math.random() * 3 - 1,
+                size: Math.random() * 4 + 2,
+                hue: Math.random() * 60 + 280, // Purple/pink range
+                life: 100,
+                decay: 0.5,
+                gravity: -0.02,
+                shrink: 0.995,
+                lightness: 70
+            });
+        }
+    }, 200);
+}
+
+function createFireworks(x, y, count = 30, hueBase = null) {
+    for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 / count) * i;
+        const velocity = Math.random() * 6 + 4;
+        state.particles.push({
+            x, y,
+            vx: Math.cos(angle) * velocity,
+            vy: Math.sin(angle) * velocity,
+            size: Math.random() * 4 + 3,
+            hue: hueBase || Math.random() * 360,
+            life: 100,
+            decay: 2,
+            gravity: 0.15,
+            shrink: 0.96
+        });
+    }
+}
+
+function createConfetti(count = 50) {
+    for (let i = 0; i < count; i++) {
+        state.particles.push({
+            x: Math.random() * window.innerWidth,
+            y: -10,
+            vx: (Math.random() - 0.5) * 4,
+            vy: Math.random() * 3 + 2,
+            size: Math.random() * 8 + 4,
+            hue: Math.random() * 360,
+            life: 150,
+            decay: 1,
+            gravity: 0.05,
+            shrink: 0.99,
+            lightness: 60
+        });
+    }
+}
+
+function celebrateCorrect() {
+    createFireworks(window.innerWidth / 2, window.innerHeight / 2, 40, 120); // Green
+    setTimeout(() => createFireworks(window.innerWidth * 0.3, window.innerHeight * 0.4, 20, 60), 100);
+    setTimeout(() => createFireworks(window.innerWidth * 0.7, window.innerHeight * 0.4, 20, 180), 150);
+}
+
+function showWrongEffect() {
+    createFireworks(window.innerWidth / 2, window.innerHeight / 2, 20, 0); // Red
+}
+
+function showScreen(screenName) {
+    Object.values(screens).forEach(s => {
+        s.classList.add('hidden');
+        s.classList.remove('animate__animated', 'animate__fadeIn');
+    });
+    screens[screenName].classList.remove('hidden');
+    screens[screenName].classList.add('animate__animated', 'animate__fadeIn');
+}
+
+function renderTitleScreen() {
+    screens.title.innerHTML = `
+        <h1 class="title-text animate__animated animate__bounceIn">${QUIZ_DATA.title}</h1>
+        <p class="subtitle animate__animated animate__fadeIn animate__delay-1s">
+            ${QUIZ_DATA.questions.length} 題等你來挑戰！
+        </p>
+        <button class="start-btn animate__animated animate__pulse animate__infinite animate__slower"
+                onclick="startQuiz()">
+            開始測驗 🚀
+        </button>
+    `;
+    showScreen('title');
+}
+
+function startQuiz() {
+    state.currentQuestion = 0;
+    state.userAnswers = [];
+    state.score = 0;
+    createFireworks(window.innerWidth / 2, window.innerHeight / 2, 50);
+    renderQuestion();
+}
+
+function renderQuestion() {
+    const q = QUIZ_DATA.questions[state.currentQuestion];
+    const total = QUIZ_DATA.questions.length;
+    const progress = (state.currentQuestion / total) * 100;
+
+    state.matchSelections = {};
+    state.selectedLeft = null;
+    state.multipleSelected = [];
+
+    screens.question.innerHTML = `
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: ${progress}%"></div>
+            </div>
+            <div class="progress-text">第 ${state.currentQuestion + 1} 題，共 ${total} 題</div>
+        </div>
+        <div class="question-card animate__animated animate__fadeInUp animate__faster">
+            <div class="question-number">Question ${state.currentQuestion + 1}</div>
+            <h2 class="question-text">${escapeHtml(q.text)}</h2>
+            ${renderQuestionContent(q)}
+        </div>
+        <div class="feedback-popup" id="feedback-popup"></div>
+    `;
+    showScreen('question');
+
+    if (q.type === 'match') {
+        setTimeout(initMatchLines, 100);
+    }
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+function renderQuestionContent(question) {
+    const renderers = {
+        single: renderSingleChoice,
+        multiple: renderMultipleChoice,
+        boolean: renderBoolean,
+        fill: renderFillBlank,
+        match: renderMatch
+    };
+    return renderers[question.type](question);
+}
+
+function renderSingleChoice(q) {
+    return `
+        <div class="options-grid">
+            ${q.options.map((opt, i) => `
+                <button class="option-btn" onclick="selectSingle(${i})">${escapeHtml(opt)}</button>
+            `).join('')}
+        </div>
+    `;
+}
+
+function renderMultipleChoice(q) {
+    return `
+        <div class="options-grid">
+            ${q.options.map((opt, i) => `
+                <button class="option-btn" data-index="${i}" onclick="toggleMultiple(this, ${i})">
+                    ${escapeHtml(opt)}
+                </button>
+            `).join('')}
+        </div>
+        <div style="margin-top: 1.5rem; text-align: center;">
+            <button class="submit-btn" onclick="submitMultiple()">送出答案 ✅</button>
+        </div>
+    `;
+}
+
+function renderBoolean(q) {
+    return `
+        <div class="options-grid bool-grid">
+            <button class="option-btn" onclick="selectBoolean(true)">✅ 對</button>
+            <button class="option-btn" onclick="selectBoolean(false)">❌ 錯</button>
+        </div>
+    `;
+}
+
+function renderFillBlank(q) {
+    return `
+        <div class="fill-container">
+            <input type="text"
+                   class="fill-input"
+                   id="fill-answer"
+                   placeholder="輸入你的答案..."
+                   onkeydown="if(event.key === 'Enter') submitFill()">
+            <button class="submit-btn" onclick="submitFill()">送出答案 ✅</button>
+        </div>
+    `;
+}
+
+function renderMatch(q) {
+    return `
+        <div class="match-wrapper">
+            <svg class="match-lines" id="match-svg"></svg>
+            <div class="match-container" id="match-container">
+                <div class="match-column match-left">
+                    ${q.left.map((item, i) => `
+                        <div class="match-item" data-left="${i}" id="left-${i}" onclick="selectMatchLeft(${i})">
+                            ${escapeHtml(item)}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="match-column match-right">
+                    ${q.right.map((item, i) => `
+                        <div class="match-item" data-right="${i}" id="right-${i}" onclick="selectMatchRight(${i})">
+                            ${escapeHtml(item)}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>
+        <div style="margin-top: 1.5rem; text-align: center;">
+            <button class="submit-btn" id="match-submit" onclick="submitMatch()" disabled>送出答案 ✅</button>
+        </div>
+    `;
+}
+
+function initMatchLines() {
+    const svg = document.getElementById('match-svg');
+    const container = document.getElementById('match-container');
+    if (svg && container) {
+        svg.setAttribute('width', container.offsetWidth);
+        svg.setAttribute('height', container.offsetHeight);
+    }
+}
+
+function drawMatchLine(leftIdx, rightIdx, color = '#00cec9') {
+    const svg = document.getElementById('match-svg');
+    const container = document.getElementById('match-container');
+    const leftEl = document.getElementById(`left-${leftIdx}`);
+    const rightEl = document.getElementById(`right-${rightIdx}`);
+
+    if (!svg || !leftEl || !rightEl || !container) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const leftRect = leftEl.getBoundingClientRect();
+    const rightRect = rightEl.getBoundingClientRect();
+
+    const x1 = leftRect.right - containerRect.left;
+    const y1 = leftRect.top + leftRect.height / 2 - containerRect.top;
+    const x2 = rightRect.left - containerRect.left;
+    const y2 = rightRect.top + rightRect.height / 2 - containerRect.top;
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', x1);
+    line.setAttribute('y1', y1);
+    line.setAttribute('x2', x2);
+    line.setAttribute('y2', y2);
+    line.setAttribute('stroke', color);
+    line.setAttribute('stroke-width', '3');
+    line.setAttribute('stroke-linecap', 'round');
+    line.classList.add('match-line');
+    line.id = `line-${leftIdx}-${rightIdx}`;
+
+    svg.appendChild(line);
+}
+
+function selectSingle(index) {
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach((btn, i) => {
+        btn.classList.toggle('selected', i === index);
+        btn.classList.add('disabled');
+    });
+    setTimeout(() => submitAnswer(index), 300);
+}
+
+function selectBoolean(value) {
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach((btn, i) => {
+        btn.classList.toggle('selected', (i === 0 && value) || (i === 1 && !value));
+        btn.classList.add('disabled');
+    });
+    setTimeout(() => submitAnswer(value), 300);
+}
+
+function toggleMultiple(btn, index) {
+    btn.classList.toggle('selected');
+    if (state.multipleSelected.includes(index)) {
+        state.multipleSelected = state.multipleSelected.filter(i => i !== index);
+    } else {
+        state.multipleSelected.push(index);
+    }
+}
+
+function submitMultiple() {
+    if (state.multipleSelected.length === 0) return;
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(btn => btn.classList.add('disabled'));
+    submitAnswer([...state.multipleSelected].sort());
+}
+
+function submitFill() {
+    const input = document.getElementById('fill-answer');
+    const answer = input.value.trim();
+    if (!answer) return;
+    input.disabled = true;
+    document.querySelector('.submit-btn').disabled = true;
+    submitAnswer(answer);
+}
+
+function selectMatchLeft(index) {
+    if (Object.keys(state.matchSelections).includes(String(index))) return;
+
+    document.querySelectorAll('.match-left .match-item').forEach(el => {
+        el.classList.remove('selected');
+    });
+
+    const item = document.querySelector(`[data-left="${index}"]`);
+    item.classList.add('selected');
+    state.selectedLeft = index;
+}
+
+function selectMatchRight(index) {
+    if (state.selectedLeft === null) return;
+    if (Object.values(state.matchSelections).includes(index)) return;
+
+    const q = QUIZ_DATA.questions[state.currentQuestion];
+    state.matchSelections[state.selectedLeft] = index;
+
+    const leftItem = document.querySelector(`[data-left="${state.selectedLeft}"]`);
+    const rightItem = document.querySelector(`[data-right="${index}"]`);
+    leftItem.classList.add('matched');
+    leftItem.classList.remove('selected');
+    rightItem.classList.add('matched');
+
+    // Draw connecting line
+    const colors = ['#e21b3c', '#1368ce', '#d89e00', '#26890c', '#ff6b35', '#00cec9'];
+    const colorIndex = Object.keys(state.matchSelections).length - 1;
+    drawMatchLine(state.selectedLeft, index, colors[colorIndex % colors.length]);
+
+    state.selectedLeft = null;
+
+    const submitBtn = document.getElementById('match-submit');
+    if (Object.keys(state.matchSelections).length === q.left.length) {
+        submitBtn.disabled = false;
+    }
+}
+
+function submitMatch() {
+    const converted = {};
+    for (const [k, v] of Object.entries(state.matchSelections)) {
+        converted[k] = v;
+    }
+    submitAnswer(converted);
+}
+
+function submitAnswer(answer) {
+    const q = QUIZ_DATA.questions[state.currentQuestion];
+    const isCorrect = checkAnswer(q, answer);
+
+    state.userAnswers.push({
+        answer,
+        isCorrect,
+        correctAnswer: q.answer
+    });
+    if (isCorrect) state.score++;
+
+    showFeedback(isCorrect);
+
+    // Faster transition - 600ms
+    setTimeout(() => {
+        state.currentQuestion++;
+        if (state.currentQuestion < QUIZ_DATA.questions.length) {
+            renderQuestion();
+        } else {
+            renderResults();
+        }
+    }, 600);
+}
+
+function checkAnswer(question, userAnswer) {
+    const correct = question.answer;
+
+    switch (question.type) {
+        case 'single':
+            return userAnswer === correct;
+        case 'boolean':
+            return userAnswer === correct;
+        case 'multiple':
+            const sortedUser = [...userAnswer].sort();
+            const sortedCorrect = [...correct].sort();
+            return JSON.stringify(sortedUser) === JSON.stringify(sortedCorrect);
+        case 'fill':
+            return userAnswer.toLowerCase().trim() === correct.toLowerCase().trim();
+        case 'match':
+            const userKeys = Object.keys(userAnswer).sort();
+            const correctKeys = Object.keys(correct).sort();
+            if (JSON.stringify(userKeys) !== JSON.stringify(correctKeys)) return false;
+            return userKeys.every(k => userAnswer[k] === correct[k]);
+        default:
+            return false;
+    }
+}
+
+function showFeedback(isCorrect) {
+    const card = document.querySelector('.question-card');
+    const popup = document.getElementById('feedback-popup');
+    const phrase = getRandomPhrase(isCorrect ? correctPhrases : wrongPhrases);
+
+    card.classList.remove('animate__fadeInUp', 'animate__faster');
+    card.classList.add(
+        isCorrect ? 'correct-feedback' : 'incorrect-feedback',
+        'animate__animated',
+        isCorrect ? 'animate__tada' : 'animate__shakeX'
+    );
+
+    // Show meme phrase popup
+    popup.innerHTML = `<div class="feedback-text ${isCorrect ? 'correct' : 'wrong'} animate__animated animate__bounceIn">${phrase}</div>`;
+    popup.classList.add('show');
+
+    // Fireworks effect
+    if (isCorrect) {
+        celebrateCorrect();
+    } else {
+        showWrongEffect();
+    }
+}
+
+function renderResults() {
+    const total = QUIZ_DATA.questions.length;
+    const percentage = Math.round((state.score / total) * 100);
+
+    let finalPhrase;
+    let emoji;
+    if (percentage === 100) {
+        finalPhrase = getRandomPhrase(finalPhrases.perfect);
+        emoji = '🏆';
+    } else if (percentage >= 80) {
+        finalPhrase = getRandomPhrase(finalPhrases.great);
+        emoji = '🌟';
+    } else if (percentage >= 60) {
+        finalPhrase = getRandomPhrase(finalPhrases.good);
+        emoji = '👍';
+    } else if (percentage >= 40) {
+        finalPhrase = getRandomPhrase(finalPhrases.bad);
+        emoji = '😅';
+    } else {
+        finalPhrase = getRandomPhrase(finalPhrases.terrible);
+        emoji = '💀';
+    }
+
+    // Big celebration for results
+    createConfetti(100);
+    setTimeout(() => createFireworks(window.innerWidth * 0.25, window.innerHeight * 0.3, 30), 200);
+    setTimeout(() => createFireworks(window.innerWidth * 0.75, window.innerHeight * 0.3, 30), 400);
+    setTimeout(() => createFireworks(window.innerWidth * 0.5, window.innerHeight * 0.5, 40), 600);
+
+    screens.results.innerHTML = `
+        <div class="results-container">
+            <h1 class="results-title animate__animated animate__bounceIn">${emoji} 測驗完成！</h1>
+            <div class="score-display animate__animated animate__zoomIn">
+                ${state.score}/${total}
+            </div>
+            <p class="score-percentage animate__animated animate__fadeIn">
+                ${percentage}% 正確率
+            </p>
+            <div class="final-phrase animate__animated animate__fadeInUp">
+                ${finalPhrase}
+            </div>
+            <div class="results-list">
+                ${QUIZ_DATA.questions.map((q, i) => renderResultItem(q, i)).join('')}
+            </div>
+            <button class="start-btn animate__animated animate__pulse animate__infinite animate__slower" onclick="startQuiz()" style="margin-top: 1.5rem;">
+                再玩一次 🔄
+            </button>
+        </div>
+    `;
+    showScreen('results');
+}
+
+function renderResultItem(question, index) {
+    const userAnswer = state.userAnswers[index];
+    const isCorrect = userAnswer.isCorrect;
+
+    return `
+        <div class="result-item ${isCorrect ? 'correct' : 'incorrect'} animate__animated animate__fadeInUp"
+             style="animation-delay: ${index * 0.05}s">
+            <div class="result-question">
+                ${isCorrect ? '✅' : '❌'} Q${index + 1}: ${escapeHtml(question.text)}
+            </div>
+            ${!isCorrect ? `
+                <div class="result-answer wrong">你的答案: ${formatUserAnswer(question, userAnswer.answer)}</div>
+            ` : ''}
+            <div class="result-answer right">正確答案: ${formatCorrectAnswer(question)}</div>
+        </div>
+    `;
+}
+
+function formatUserAnswer(question, answer) {
+    switch (question.type) {
+        case 'single':
+            return escapeHtml(question.options[answer]);
+        case 'multiple':
+            return answer.map(i => escapeHtml(question.options[i])).join(', ');
+        case 'boolean':
+            return answer ? '對' : '錯';
+        case 'fill':
+            return escapeHtml(answer);
+        case 'match':
+            return Object.entries(answer)
+                .map(([l, r]) => `${escapeHtml(question.left[l])} → ${escapeHtml(question.right[r])}`)
+                .join(', ');
+        default:
+            return String(answer);
+    }
+}
+
+function formatCorrectAnswer(question) {
+    switch (question.type) {
+        case 'single':
+            return escapeHtml(question.options[question.answer]);
+        case 'multiple':
+            return question.answer.map(i => escapeHtml(question.options[i])).join(', ');
+        case 'boolean':
+            return question.answer ? '對' : '錯';
+        case 'fill':
+            return escapeHtml(question.answer);
+        case 'match':
+            return Object.entries(question.answer)
+                .map(([l, r]) => `${escapeHtml(question.left[l])} → ${escapeHtml(question.right[r])}`)
+                .join(', ');
+        default:
+            return String(question.answer);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+    </script>
+</body>
+</html>
